@@ -179,3 +179,19 @@ function interpret(list){
  let f=add('form','');f.style.marginTop='15px';let inp=document.createElement('input');inp.value=q;inp.maxLength=140;inp.placeholder='输入想问的问题';let btn=document.createElement('button');btn.textContent='解答';f.append(inp,btn);f.onsubmit=e=>{e.preventDefault();$('question').value=inp.value;interpret(list);box.scrollIntoView({block:'nearest'})}
 }
 start()
+
+/* image retry + mirror fallback for unstable networks */
+(()=>{
+ const fails = new WeakMap()
+ const mirror = u => u.includes('/december-starlight-2026/arcana/') ? u.replace(/^https?:\/\/[^/]+\/december-starlight-2026\/arcana\//, 'https://cdn.jsdelivr.net/gh/jayhu23/december-starlight-2026@main/arcana/') : null
+ document.addEventListener('error', e => {
+  const img = e.target
+  if(!img || img.tagName !== 'IMG') return
+  let n = fails.get(img) || 0
+  if(n >= 3) return
+  fails.set(img, n + 1)
+  const base = img.src.split('?')[0]
+  const next = n === 0 ? base + '?retry=1' : n === 1 ? base + '?retry=2' : mirror(base)
+  if(next) setTimeout(()=>{ img.src = next }, 400 + n * 600)
+ }, true)
+})()

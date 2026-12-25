@@ -78,7 +78,7 @@ panel.onclose=()=>{panel.querySelector('.zoom')?.remove();content.innerHTML='';p
 function book(){modal('<h2>大阿尔卡纳 · 22 张</h2><div id="grid">'+data.map(([name],i)=>'<button><img loading="lazy" src="'+art(i)+'">'+String(i).padStart(2,'0')+' '+name+'</button>').join('')+'</div>');[...$('grid').children].forEach((b,i)=>b.onclick=()=>{modal('<article style="margin:auto"><img src="'+art(i)+'"><h2>'+data[i][0]+'</h2><p>正位 · '+data[i][1]+'</p><p>逆位 · '+data[i][2]+'</p></article><button id="back">← 返回图鉴</button>');$('back').onclick=book})}
 $('book').onclick=book
 $('qr').onclick=()=>{if(location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname)){modal('<h2>本机预览</h2><p>请从启动窗口中的局域网地址进入双牌桌扫码。</p>');return}
- let q=qrcode(0,'M');q.addData(new URL('./',location.href).href);q.make();modal('<h2>手机试玩</h2>'+q.createImgTag(6,26)+'<p>左右滑动选牌，点击中央牌翻开</p>')}
+ let q=qrcode(0,'M');q.addData(location.href);q.make();modal('<h2>手机试玩</h2>'+q.createImgTag(6,26)+'<p>左右滑动选牌，点击中央牌翻开</p>')}
 const dot=$('dot'),video=$('video')
 function stop(){cam=false;cancelAnimationFrame(frame);stream?.getTracks().forEach(t=>t.stop());video.srcObject=null;dot.hidden=true;$('cam').style.color='';$('cam').lastChild.textContent='手势';promptText()}
 let last=0,lastShift=0

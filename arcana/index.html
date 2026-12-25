@@ -1,10 +1,10 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>命运回廊 · 双牌桌</title>
 <style>
 body{margin:0;text-align:center;color:#ffdfb0;background:linear-gradient(#471327,#140e21 50%,#35214f);font-family:Georgia,serif;min-height:100vh}main{padding:24px 0}h1{font-weight:400;letter-spacing:.19em;margin:6px}h2{font-weight:400;font-size:26px;margin:12px}small{letter-spacing:.42em}a{color:inherit;text-decoration:none;display:block;margin:auto;width:fit-content}img{width:min(57vw,28vh,300px);height:auto;border-radius:10px;image-rendering:pixelated}hr{margin:20px auto;width:200px;border:0;border-top:1px solid #997861}p{font-size:14px}button{font-size:15px;border:1px solid #cea87a;background:#ffffff0c;color:inherit;padding:10px 24px;border-radius:24px}
-</style><main><small>ARCANA</small><h1>命运回廊</h1><a href="velvet/"><h2>2+6</h2></a><hr><a href="mo/"><h2>十八魔</h2></a><p id="tip">微信扫一扫 · 也可点牌名进入</p><button id="save">保存双二维码</button></main>
+</style><main><small>ARCANA</small><h1>命运回廊</h1><a href="velvet/index.html"><h2>2+6</h2></a><hr><a href="mo/index.html"><h2>十八魔</h2></a><p id="tip">微信扫一扫 · 也可点牌名进入</p><button id="save">保存双二维码</button></main>
 <script src="qrcode.js"></script><script>
 let links=[...document.links],local=location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'
-if(local){document.querySelector('#save').hidden=true;document.querySelector('#tip').textContent='本机预览 · 手机请用局域网地址';if(location.protocol==='file:')links.forEach(a=>a.href+='index.html')}
+if(local){document.querySelector('#save').hidden=true;document.querySelector('#tip').textContent='本机预览 · 手机请用局域网地址';}
 else links.forEach(a=>{let q=qrcode(0,'M');q.addData(a.href);q.make();a.insertAdjacentHTML('beforeend',q.createImgTag(12,60))})
 document.querySelector('#save').onclick=()=>{
  let c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=1080;c.height=2040

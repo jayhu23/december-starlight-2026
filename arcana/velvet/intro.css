@@ -1,0 +1,9 @@
+#intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:radial-gradient(ellipse at 20% 20%,#482134,transparent 61%),radial-gradient(ellipse at 90% 92%,#312950,transparent 63%),#080714;isolation:isolate;touch-action:manipulation;transition:opacity .82s,filter .85s,transform 1s}
+#intro.leave{opacity:0;filter:blur(9px);transform:scale(1.09)}
+#intro .silk{position:absolute;width:150%;height:150%;left:-25%;top:-25%;z-index:-1;animation:breathe 10s ease-in-out alternate infinite;pointer-events:none}
+#intro canvas{position:relative;z-index:1;width:min(93vw,1020px,158svh);height:auto;filter:drop-shadow(0 2px 2px #080311a8) drop-shadow(0 0 14px #efd6ff33)}
+#intro button{position:absolute;bottom:7%;padding:11px 24px;letter-spacing:3px;font-size:13px;color:#fff9f4dc;border:1px solid #fffbf538;border-radius:32px;background:linear-gradient(140deg,#ffffff1c,#ffffff05 50%,#ffffff14);backdrop-filter:blur(20px) saturate(165%);box-shadow:inset 1px 1px 1px #fff5, inset -1px -1px 1px #fff2,0 6px 28px #0002;animation:appear 1.3s both}
+#intro button:hover{background:#ffffff20}
+@keyframes breathe{from{transform:rotate(-6deg) translate(-2%,2%)}to{transform:rotate(8deg) scale(1.18) translate(3%,-3%)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#intro,#intro *{animation:none!important;transition:none!important}}

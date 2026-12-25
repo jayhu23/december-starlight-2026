@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>命运回廊 · 十八魔</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090918;color:#f4ddaf;font-family:Georgia,'Songti SC','Noto Serif CJK SC',serif;text-align:center}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}button:hover{color:#fff3d1;text-shadow:0 0 12px #ffc67f}canvas{position:fixed;inset:0;z-index:-1;width:100%;height:100%}header,nav,.row{display:flex;align-items:center;justify-content:center;gap:18px}header{justify-content:space-between;padding:0 4vw;height:76px}header b{letter-spacing:5px;font-size:18px;font-weight:400}header button{display:flex;align-items:center;gap:8px;padding:9px 4px;font-size:14px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}header b svg{vertical-align:middle;width:38px;height:38px;margin-right:10px}
+main{height:calc(100svh - 76px);min-height:575px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;overflow:hidden}
+h1{font-size:clamp(36px,4.4vw,70px);letter-spacing:.21em;margin:10px 0 0 .21em;font-weight:500;color:#ffebbf;text-shadow:0 0 40px #cc985c70}small{font-size:11px;letter-spacing:5px;color:#dbc18e}small:before,small:after{content:'';display:inline-block;width:60px;height:1px;vertical-align:middle;margin:0 13px;background:linear-gradient(90deg,transparent,#cca66f)}small:after{transform:rotate(180deg)}
+#mode{position:relative;z-index:3;border-bottom:1px solid #bca27a44;gap:12px}#mode button{padding:10px 15px;color:#bbb1c9;letter-spacing:2px;position:relative}#mode .on{color:#ffdfa4;border-bottom:2px solid}#mode .on:after{content:'◆';position:absolute;bottom:-7px;left:46%;font-size:10px}
+#deck{width:100%;height:43%;position:relative;touch-action:none;perspective:1200px;--w:min(16.5vw,20svh,244px);isolation:isolate}
+.card{touch-action:none;position:absolute;left:50%;top:51%;width:var(--w);aspect-ratio:2/3;background:url(shibamo.webp) center/100% 100%;border-radius:5%;box-shadow:0 8px 18px #02010dcc,0 0 0 1px #deb171;transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--z));transition:transform .45s,filter .35s,opacity .35s;filter:brightness(.76)}
+.card.active{filter:brightness(1.18);box-shadow:0 0 0 2px #ffeac0,0 0 25px #ffd29899,0 0 68px #be80ff66}
+.active:before{content:'✦';position:absolute;left:0;right:0;top:-34px;font-size:22px;color:#ffdeb0;text-shadow:0 0 12px orange}
+#deck.mixing .card{transform:translate(-50%,-45%) rotate(360deg) scale(.92)}
+#hint,.row,footer{position:relative;z-index:3}#hint{color:#d0c6d9;letter-spacing:2px;font-size:14px;margin:0}
+.gold{padding:14px 42px;background:linear-gradient(105deg,#c89451,#ffe5af 47%,#d4a15f);color:#291830!important;border-radius:40px;outline:1px solid #e5b774;outline-offset:4px;letter-spacing:4px;box-shadow:0 0 34px #ddb87135;font-weight:bold}.gold:hover{filter:brightness(1.1)}
+.arrow{font:32px Georgia;width:46px;height:46px;border:1px solid #ddbb784f;border-radius:50%}
+footer{font-size:13px;color:#d9c3a8;letter-spacing:2px}
+dialog{background:radial-gradient(ellipse at top,#2d2246,#0e0c20 75%);border:1px solid #af895c;border-radius:20px;color:#f5dca9;width:min(900px,95%);max-height:92svh;padding:30px 20px;scrollbar-width:thin}dialog::backdrop{background:#030313cc;backdrop-filter:blur(8px)}#close{position:absolute;right:12px;top:5px;font-size:30px;width:44px;height:44px}h2{font-weight:400;letter-spacing:3px;margin:8px 0 20px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:15px}#grid img{width:100%;height:200px;object-fit:contain;display:block;margin-bottom:6px}article{flex:1;max-width:400px}article img{max-width:100%;height:min(45svh,430px);object-fit:contain;animation:flip .8s ease-out;cursor:zoom-in}article p,dialog p{color:#dfd5e7;line-height:1.65;margin:8px auto 18px;max-width:340px}h3{margin:10px 0;font-weight:400}.rev{rotate:180deg}dialog .gold{margin:14px 0}.zoom{position:fixed;inset:0;margin:auto;max-width:96vw;max-height:95svh;z-index:99;box-shadow:0 0 0 120vw #070617f5;cursor:zoom-out}#dot{position:fixed;width:18px;height:18px;border-radius:50%;background:#fff2c4;box-shadow:0 0 25px 10px #ffc475;pointer-events:none}#progress img{height:28px;margin:0 4px}#progress:empty{display:none}
+@keyframes flip{from{transform:perspective(700px) rotateY(90deg) scale(.6);opacity:.1}}
+@media(max-width:700px){header{height:60px}header b{font-size:14px;letter-spacing:3px}header b svg{width:27px;margin-right:5px}header nav{gap:10px}header span{display:none}main{height:calc(100svh - 60px);min-height:560px}#mode{gap:0}#mode button{font-size:14px;padding:10px}#deck{--w:min(43vw,17svh);height:40%}#hint{letter-spacing:1px;font-size:13px}.gold{padding:13px 30px}.row{gap:14px}#results{flex-direction:column}#grid{grid-template-columns:repeat(3,1fr);gap:6px}#grid img{height:auto}#grid button{padding:2px;font-size:12px}small{letter-spacing:3px}small:before,small:after{width:32px}}
+</style><link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="intro.css">
+<div id="intro" role="dialog" aria-modal="true" aria-label="当你有机会做出选择的时候，不要让自己后悔">
+<svg aria-hidden="true" class="silk" viewBox="0 0 1440 960" preserveAspectRatio="none">
+<defs>
+<linearGradient id="wine" x2=".35" y2="1"><stop stop-color="#1b122d"/><stop offset=".52" stop-color="#62378e"/><stop offset=".84" stop-color="#a66dc6"/><stop offset=".96" stop-color="#ffc698"/><stop offset="1" stop-color="#743377"/></linearGradient>
+<linearGradient id="violet" x1=".55" y1="0" x2=".68" y2="1"><stop stop-color="#f1beb1"/><stop offset=".13" stop-color="#ac8bdc"/><stop offset=".37" stop-color="#533b86"/><stop offset=".78" stop-color="#17172e"/><stop offset="1" stop-color="#7d3755"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#ffad79" stop-opacity="0"/><stop offset=".5" stop-color="#ffdee3"/><stop offset="1" stop-color="#bdb4ff" stop-opacity="0"/></linearGradient>
+</defs>
+<g  opacity=".8"><path fill="url(#wine)" d="M-40 -20H1480V300C800 10 650 610 -40 350Z"/><path fill="url(#violet)" d="M-30 720C640 1020 830 290 1490 530V980H-30Z"/></g>
+<path fill="url(#wine)" opacity=".52" d="M-20 60C500 780 970 -120 1520 350C900 10 620 720 -20 60Z"/>
+<path fill="url(#violet)" opacity=".67" d="M-20 629C660 1190 880 340 1490 546C850 404 710 1340 -20 629Z"/>
+<path stroke="url(#edge)" stroke-width="1.5" d="M-20 629C660 1190 880 340 1490 546M-20 60C500 780 970 -120 1520 350" opacity=".6"/>
+</svg>
+<canvas id="ink" width="2080" height="624" aria-hidden="true"></canvas>
+<button type="button">轻触进入</button></div>
+<canvas id="sky"></canvas><header><b><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M20 0L24 16 40 20 24 24 20 40 16 24 0 20 16 16Z M7 7L33 33M33 7L7 33"/></svg>ARCANA</b><nav>
+<button id="book" aria-label="牌图鉴"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg><span>图鉴</span></button>
+<button id="cam" aria-label="切换手势"><svg viewBox="0 0 24 24"><path d="M6 13V5a1.5 1.5 0 013 0v6-8a1.5 1.5 0 013 0v8-7a1.5 1.5 0 013 0v8-5a1.5 1.5 0 013 0v8q0 7-6 7h-1q-3 0-5-3l-4-6q0-3 4 0Z"/></svg><span>手势</span></button>
+<button id="qr" aria-label="手机扫码"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v4h4v3m0-7v1m-7 5v1"/></svg><span>手机试玩</span></button></nav></header>
+<main><div><small>十八魔 · ARCANA</small><h1>命运回廊</h1></div>
+<nav id="mode"><button class="on">单牌指引</button><button>时间之流</button><button>今日一牌</button></nav>
+<div id="deck"></div><div id="progress"></div><p id="hint"></p>
+<div class="row"><button class="arrow" id="prev" aria-label="上一张">‹</button><button class="gold" id="draw">✧ 抽取此牌 ✧</button><button class="arrow" id="next" aria-label="下一张">›</button></div>
+<input id="question" placeholder="✧  写下你的问题，抽牌后查看解答（选填）" maxlength="140" aria-label="你的问题"><footer><button id="shuffle">⟳　重新洗牌</button>　 ·　 <span id="count"></span></footer></main>
+<div id="dot" hidden></div><dialog id="panel"><button id="close" aria-label="关闭">×</button><div id="content"></div></dialog><video hidden playsinline muted id="video"></video>
+<script src="../qrcode.js"></script><script src="app.js"></script><script src="ink.js"></script><script src="intro.js"></script></html>
